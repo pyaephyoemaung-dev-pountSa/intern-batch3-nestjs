@@ -6,6 +6,8 @@ import { AuthModule } from './auth/auth.module.js';
 import { CatsController } from './cats/cats.controller.js';
 import { UsersController } from './users/users.controller.js';
 import { AdminController } from './admin/admin.controller.js';
+import { CatsService } from './cats/cats.service.js';
+import { CatsModule } from './cats/cats.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -19,8 +21,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'intern-bacth3-nestjs',
     }),
     AuthModule,
+    CatsModule,
   ],
   controllers: [AppController, CatsController, UsersController, AdminController],
-  providers: [AppService],
+  providers: [AppService, CatsService],
 })
 export class AppModule {}

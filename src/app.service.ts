@@ -1,6 +1,6 @@
-import { Injectable } from '@nestjs/common';
+import * as common from '@nestjs/common';
 
-@Injectable()
+@common.Injectable()
 export class AppService {
   getHello(): string {
     return 'Hello World!';

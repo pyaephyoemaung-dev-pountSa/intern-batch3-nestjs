@@ -1,20 +1,21 @@
 import {
+
   Body,
   Controller,
+  Delete,
+
   Get,
-  Header,
-  HttpCode,
-  Param,
+
+  HttpStatus,
+
   Post,
-  Query,
-  Redirect,
-  Req,
+  Res,
+
 } from '@nestjs/common';
 import { isString } from '@nestjs/common/internal';
-import { Observable } from 'rxjs/internal/Observable';
-import { of } from 'rxjs/internal/observable/of';
-import { z } from 'zod';
 import { CreateCatDto } from './dto/create-cat.dto.js';
+import { CatsService } from './cats.service.js';
+import { Cats } from './cats.interface.js';
 
 @Controller('cats')
 export class CatsController {
@@ -74,12 +75,49 @@ export class CatsController {
   // findAll(): Observable<any[]> {
   //   return of([]);
   // }
+  // @Post()
+  // async create(@Body() createCatDto: CreateCatDto) {
+  //   return 'This action adds a new cat'
+  // }
+  // @Get()
+  // async findAll(@Query('age') age: number, @Query('bread') bread: string) {
+  //   return `This action returns all cats with age ${age} and bread ${bread}`
+  // }
+  // @Post()
+  // create(@Body() createCatDto: CreateCatDto) {
+  //   return 'This action adds a new cat'
+  // }
+  // @Get()
+  // findAll(@Query() query: ListAllEntities) {
+  //   return `This action return all cats (limits: ${query.limit} items)`
+  // }
+  // @Get(':id')
+  // findOne(@Param('id') id: string) {
+  //   return `This action return a cat with id ${id}`
+  // }
+  // @Put(':id')
+  // update(@Param('id') id: string, @Body() updateCatDto: UpdateCatDto) {
+  //   return `This action updates a cat with id ${id}`
+  // }
+  // @Delete(':id')
+  // remove(@Param('id') id: string) {
+  //   return `This action removes a cat with id ${id}`
+  // }
+  // @Post()
+  // create(@Res() res: Response) {
+  //   res.status(HttpStatus.CREATED).send();
+  // }
+  // @Get()
+  // findAll(@Res() res: Response) {
+  //   res.status(HttpStatus.OK).json([]);
+  // }
+  constructor(private catsService: CatsService) { }
   @Post()
   async create(@Body() createCatDto: CreateCatDto) {
-    return 'This action adds a new cat'
+    this.catsService.create(createCatDto);
   }
   @Get()
-  async findAll(@Query('age') age: number, @Query('bread') bread: string) {
-    return `This action returns all cats with age ${age} and bread ${bread}`
+  async findAll(): Promise<Cats[]>{
+    return this.catsService.findAll();
   }
 }
