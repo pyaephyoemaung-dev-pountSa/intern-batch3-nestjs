@@ -1,0 +1,33 @@
+{
+  "theme": "One Dark",
+  "ui_font_family": "Inter",
+  "ui_font_size": 14,
+  "buffer_font_family": "JetBrains Mono",
+  "buffer_font_size": 13,
+  "buffer_line_height": "comfortable",
+  "relative_line_numbers": true,
+  "format_on_save": "on",
+  "terminal": {
+    "shell": {
+      "program": "/usr/bin/zsh"
+    },
+    "font_family": "JetBrains Mono",
+    "font_size": 13,
+    "working_directory": "current_project_directory"
+  },
+  "languages": {
+    "TypeScript": {
+      "formatter": {
+        "external": {
+          "command": "pnpm",
+          "arguments": [
+            "exec",
+            "prettier",
+            "--stdin-filepath",
+            "{buffer_path}"
+          ]
+        }
+      }
+    }
+  }
+}
