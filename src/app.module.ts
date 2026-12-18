@@ -1,3 +1,6 @@
+import { APP_FILTER } from '@nestjs/core';
+import { Module } from '@nestjs/core/internal';
+import { HttpExceptionFilter } from './http-exception/http-exception.filter.js';
 // import { MiddlewareConsumer, Module, NestModule, RequestMethod } from '@nestjs/common';
 // import { createObserveModule } from '@nestjs/observe';
 // import { AppController } from './app.controller.js';
@@ -11,9 +14,9 @@
 // import { FeatureFlagsModule } from './feature-flags/feature-flags.module.js';
 // import { CoreModule } from './core/core.module.js';
 // import { LoggerMiddleware } from './logger/logger.middleware.js';
-// 
+//
 // export const { ObserveModule, ObserveInstrument } = createObserveModule();
-// 
+//
 // @Module({
 //   imports: [
 //     // Distributed tracing, auto-correlated logs, request/job metrics, error
@@ -41,19 +44,29 @@
 //   }
 // }
 
-import { Module, NestModule, MiddlewareConsumer } from '@nestjs/common';
-import { CatsModule } from './cats/cats.module.js';
-import { CatsController } from './cats/cats.controller.js';
-import { logger } from './logger/logger.middleware.js';
-
+// import { Module, NestModule, MiddlewareConsumer } from '@nestjs/common';
+// import { CatsModule } from './cats/cats.module.js';
+// import { CatsController } from './cats/cats.controller.js';
+// import { logger } from './logger/logger.middleware.js';
+//
+//
+// @Module({
+//   imports: [CatsModule],
+// })
+// export class AppModule implements NestModule {
+//   configure(consumer: MiddlewareConsumer) {
+//     consumer
+//       .apply(cors(),helmet(),logger)
+//       .forRoutes(CatsController);
+//   }
+// }
 
 @Module({
-  imports: [CatsModule],
+  providers: [
+    {
+      provide: APP_FILTER,
+      useClass: HttpExceptionFilter,
+    },
+  ],
 })
-export class AppModule implements NestModule {
-  configure(consumer: MiddlewareConsumer) {
-    consumer
-      .apply(cors(),helmet(),logger)
-      .forRoutes(CatsController);
-  }
-}
+export class AppModule {}

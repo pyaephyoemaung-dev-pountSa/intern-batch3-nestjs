@@ -6,16 +6,21 @@ import {
 
   Get,
 
+  HttpException,
+
   HttpStatus,
 
   Post,
   Res,
+  UseFilters,
 
 } from '@nestjs/common';
 import { isString } from '@nestjs/common/internal';
 import { CreateCatDto } from './dto/create-cat.dto.js';
 import { CatsService } from './cats.service.js';
 import { Cats } from './cats.interface.js';
+import { ForbiddenException } from './forbidden.exception.js';
+import { HttpExceptionFilter } from '../http-exception/http-exception.filter.js';
 
 @Controller('cats')
 export class CatsController {
@@ -111,14 +116,41 @@ export class CatsController {
   // findAll(@Res() res: Response) {
   //   res.status(HttpStatus.OK).json([]);
   // }
-  constructor(private catsService: CatsService) { }
+  // constructor(private catsService: CatsService) { }
+  // @Post()
+  // async create(@Body() createCatDto: CreateCatDto) {
+  //   this.catsService.create(createCatDto);
+  // }
+  // @Get()
+  // async findAll(): Promise<Cats[]>{
+  //   return this.catsService.findAll();
+  // }
+  // @Get()
+  // async findAll() {
+  //   throw new HttpException('Forbidden', HttpStatus.FORBIDDEN);
+  // }
+  // @Get()
+  // async findAll() {
+  //   try {
+  //     await this.findAll();
+  //   } catch (error) {
+  //     throw new HttpException({
+  //       status: HttpStatus.FORBIDDEN,
+  //       error: 'This is a custom message',
+  //     }, HttpStatus.FORBIDDEN, {
+  //       cause: error
+  //     })
+  //   }
+  // }
+  // @Get()
+  // async findAll() {
+  //   throw new ForbiddenException();
+  //   
+  // }
   @Post()
-  async create(@Body() createCatDto: CreateCatDto) {
-    this.catsService.create(createCatDto);
-  }
-  @Get()
-  async findAll(): Promise<Cats[]>{
-    return this.catsService.findAll();
+  @UseFilters(new HttpExceptionFilter())
+  async create(@Body() creatCatDto: CreateCatDto) {
+    throw new ForbiddenException();
   }
 }
 
